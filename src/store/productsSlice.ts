@@ -1,10 +1,10 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+
 import type { RootState } from "./store";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 import { api } from "../constants/api";
 import type { Product } from "../types";
-
 
 type ProductState = {
   products: Product[];
@@ -26,13 +26,14 @@ export const getProducts = createAsyncThunk(
   }
 );
 
-
 export const addProduct = createAsyncThunk(
   "products/addProduct",
   async (product: Product, { rejectWithValue, getState }) => {
     try {
       const { products } = getState() as RootState;
-      const productAlreadyExist = products.products.find((p) => p.id === product.id);
+      const productAlreadyExist = products.products.find(
+        (p) => p.name === product.name
+      );
       if (productAlreadyExist) {
         return rejectWithValue("Product already exists");
       }
@@ -44,7 +45,6 @@ export const addProduct = createAsyncThunk(
     }
   }
 );
-
 
 export const deleteProduct = createAsyncThunk(
   "products/deleteProduct",
@@ -59,18 +59,18 @@ export const deleteProduct = createAsyncThunk(
 );
 
 export const getProduct = createAsyncThunk<Product, string>(
-    "products/getProduct",
-    async (id, { rejectWithValue }) => {
-      try {
-        const response = await axios.get(`${api}/${id}`);
-        return response.data; 
-      } catch (error) {
-        return rejectWithValue("Failed to fetch product");
-      }
+  "products/getProduct",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${api}/${id}`);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue("Failed to fetch product");
     }
-  );
+  }
+);
 
-  export const updateProduct = createAsyncThunk< Product, Product>(
+export const updateProduct = createAsyncThunk<Product, Product>(
   "products/updateProduct",
   async (product, { rejectWithValue }) => {
     try {
@@ -95,10 +95,14 @@ const productsSlice = createSlice({
         state.products.push(action.payload);
       })
       .addCase(deleteProduct.fulfilled, (state, action) => {
-        state.products = state.products.filter((product) => product.id !== action.payload);
+        state.products = state.products.filter(
+          (product) => product.id !== action.payload
+        );
       })
       .addCase(updateProduct.fulfilled, (state, action) => {
-        const index = state.products.findIndex(p => p.id === action.payload.id);
+        const index = state.products.findIndex(
+          (p) => p.id === action.payload.id
+        );
         if (index !== -1) {
           state.products[index] = action.payload;
         }

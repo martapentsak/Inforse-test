@@ -1,10 +1,12 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "../../store/store";
-import { useEffect, useState } from "react";
-import { getProducts } from "../../store/productsSlice";
+
 import Modal from "../../components/Modal";
 import { EditProductForm } from "../../components/EditProduct";
+
+import { getProducts } from "../../store/productsSlice";
+import type { AppDispatch, RootState } from "../../store/store";
 
 export const ProductView = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -60,7 +62,6 @@ export const ProductView = () => {
           </button>
         </div>
       </div>
-
       <div className="product-comments">
         <h3>Comments</h3>
         <ul>

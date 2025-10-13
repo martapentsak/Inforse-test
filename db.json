@@ -9,6 +9,39 @@
       "sizeHeight": "122",
       "weight": "12",
       "comments": []
+    },
+    {
+      "id": "31f1a92e-7ed8-4cfe-a3ba-4f490c65cd19",
+      "name": "cucu",
+      "imageUrl": "https://images.unian.net/photos/2020_06/thumb_files/400_0_1591869942-8695.jpg?0.56355589045163",
+      "count": "5",
+      "sizeWidth": "122",
+      "sizeHeight": "324",
+      "weight": "1230",
+      "comments": [
+        {
+          "id": "d03bedd4-a730-4d08-969d-75087234d7d4",
+          "productId": "31f1a92e-7ed8-4cfe-a3ba-4f490c65cd19",
+          "description": "fgdfgfdg",
+          "date": "09/10/2025, 18:22:38"
+        },
+        {
+          "id": "771c7e6a-05a8-4f09-bbb4-d5398bb16e52",
+          "productId": "31f1a92e-7ed8-4cfe-a3ba-4f490c65cd19",
+          "description": "dsfdsf",
+          "date": "09/10/2025, 18:22:40"
+        }
+      ]
+    },
+    {
+      "id": "f6a18b2c-f60e-44ca-ba9d-3e85f06b89f3",
+      "name": "fgjkdlfg",
+      "imageUrl": "https://www.condense-paris.com/760-large_default/reve-parfume-au-parc-monceau.jpg",
+      "count": "4",
+      "sizeWidth": "4",
+      "sizeHeight": "3",
+      "weight": "30",
+      "comments": []
     }
   ]
 }
