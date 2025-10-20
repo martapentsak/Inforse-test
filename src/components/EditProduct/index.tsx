@@ -28,14 +28,14 @@ export const EditProductForm = ({ product, onModalClose }: Props) => {
     if (type === "number") {
       sanitizedValue = value.replace(/^0+(?=\d)/, "").replace(/[.,]/g, "");
       if (sanitizedValue === "") sanitizedValue = "0";
-      sanitizedValue = Number(sanitizedValue);
     }
-
     setProductInfo((prev) => ({
       ...prev,
       [name]: sanitizedValue,
     }));
   };
+
+  console.log(productInfo);
 
   const addComment = () => {
     if (!newComment.trim()) return;
@@ -57,7 +57,6 @@ export const EditProductForm = ({ product, onModalClose }: Props) => {
     e.preventDefault();
     const updatedProduct: Product = {
       ...productInfo,
-      id: product.id,
       comments,
     };
     dispatch(updateProduct(updatedProduct));
@@ -91,7 +90,6 @@ export const EditProductForm = ({ product, onModalClose }: Props) => {
             Add
           </button>
         </div>
-
         <ul className="comments-list">
           {comments.map((c) => (
             <li key={c.id} className="comment-item">
