@@ -42,7 +42,7 @@ export const ProductForm = <T extends Record<string, any>>({
             {label}:
             <input
               name={name}
-              value={String(productInfo[name as keyof T] ?? "")}
+              value={productInfo[name as keyof T]}
               onChange={onInputChange}
               onKeyDown={onKeyDown}
               {...rest}
