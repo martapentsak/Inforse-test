@@ -27,17 +27,12 @@ export const ProductView = () => {
 
   return (
     <div className="product-view-container">
-      {isEditModalOpen && (
-        <Modal
-          isOpen={isEditModalOpen}
-          onClose={() => setIsEditModalOpen(false)}
-        >
-          <EditProductForm
-            product={currentProduct}
-            onModalClose={() => setIsEditModalOpen(false)}
-          />
-        </Modal>
-      )}
+      <Modal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
+        <EditProductForm
+          product={currentProduct}
+          onModalClose={() => setIsEditModalOpen(false)}
+        />
+      </Modal>
       <div className="product-main">
         <img
           src={imageUrl}
