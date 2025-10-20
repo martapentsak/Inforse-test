@@ -1,5 +1,4 @@
 import {
-
   type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactElement,
@@ -16,6 +15,7 @@ type Props<T> = {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   children?: ReactElement;
+  isBtnDisabled?: boolean;
 };
 
 export const ProductForm = <T extends Record<string, any>>({
@@ -24,14 +24,12 @@ export const ProductForm = <T extends Record<string, any>>({
   formFields,
   productInfo,
   children,
+  isBtnDisabled,
   onInputChange,
   onSubmit,
   onCancelBtnClick,
 }: Props<T>) => {
-  
-  const isDisabled = Object.values(productInfo).some((value) =>
-    isNaN(+value) ? value === "" : +value === 0
-  );
+  console.log(productInfo);
 
   return (
     <form className="product-form" onSubmit={onSubmit}>
@@ -61,7 +59,11 @@ export const ProductForm = <T extends Record<string, any>>({
           Cancel
         </button>
 
-        <button className="btn btn-confirm" type="submit" disabled={isDisabled}>
+        <button
+          className="btn btn-confirm"
+          type="submit"
+          disabled={isBtnDisabled}
+        >
           {confirmBtn}
         </button>
       </div>
