@@ -35,7 +35,6 @@ export const ProductList = () => {
       <Modal isOpen={isModalOpen} onClose={onModalClose}>
         <AddProductForm onModalClose={onModalClose} />
       </Modal>
-
       <header>
         <h1>Products List</h1>
       </header>
