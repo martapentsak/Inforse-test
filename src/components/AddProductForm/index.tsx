@@ -89,8 +89,13 @@ export const AddProductForm = ({ onModalClose }: Props) => {
     onModalClose();
   };
 
+  const isDisabled = Object.values(productInfo).some((value) =>
+    isNaN(+value) ? value === "" : +value === 0
+  );
+
   return (
     <ProductForm
+      isBtnDisabled={isDisabled}
       title="Add product"
       confirmBtn="Add"
       formFields={productFormFields}
