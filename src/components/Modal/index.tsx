@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 type ModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm?: () => void;
   children: ReactNode;
 };
 export default function Modal({ isOpen, onClose, children }: ModalProps) {

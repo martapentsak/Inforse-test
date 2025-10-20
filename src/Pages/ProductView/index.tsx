@@ -1,10 +1,12 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "../../store/store";
-import { useEffect, useState } from "react";
-import { getProducts } from "../../store/productsSlice";
+
 import Modal from "../../components/Modal";
 import { EditProductForm } from "../../components/EditProduct";
+
+import { getProducts } from "../../store/productsSlice";
+import type { AppDispatch, RootState } from "../../store/store";
 
 export const ProductView = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -25,17 +27,12 @@ export const ProductView = () => {
 
   return (
     <div className="product-view-container">
-      {isEditModalOpen && (
-        <Modal
-          isOpen={isEditModalOpen}
-          onClose={() => setIsEditModalOpen(false)}
-        >
-          <EditProductForm
-            product={currentProduct}
-            onModalClose={() => setIsEditModalOpen(false)}
-          />
-        </Modal>
-      )}
+      <Modal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
+        <EditProductForm
+          product={currentProduct}
+          onModalClose={() => setIsEditModalOpen(false)}
+        />
+      </Modal>
       <div className="product-main">
         <img
           src={imageUrl}
@@ -60,7 +57,6 @@ export const ProductView = () => {
           </button>
         </div>
       </div>
-
       <div className="product-comments">
         <h3>Comments</h3>
         <ul>

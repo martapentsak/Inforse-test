@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import Modal from "../../components/Modal";
-import { ProductForm } from "../../components/AddProductForm";
 import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "../../store/store";
-import { getProducts } from "../../store/productsSlice";
+
+import Modal from "../../components/Modal";
+import { AddProductForm } from "../../components/AddProductForm";
 import ProductCard from "../../components/ProductCard/ProductCard";
+
+import { getProducts } from "../../store/productsSlice";
+import type { AppDispatch, RootState } from "../../store/store";
 
 export const ProductList = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -30,15 +32,9 @@ export const ProductList = () => {
 
   return (
     <div className="container">
-      {isModalOpen && (
-        <Modal
-          isOpen={isModalOpen}
-          onClose={onModalClose}
-          onConfirm={() => console.log("df")}
-        >
-          <ProductForm onModalClose={onModalClose} />
-        </Modal>
-      )}
+      <Modal isOpen={isModalOpen} onClose={onModalClose}>
+        <AddProductForm onModalClose={onModalClose} />
+      </Modal>
       <header>
         <h1>Products List</h1>
       </header>
@@ -65,5 +61,5 @@ export const ProductList = () => {
         ))}
       </main>
     </div>
-  )
-}
+  );
+};

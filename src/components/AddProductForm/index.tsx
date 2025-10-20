@@ -1,14 +1,10 @@
-import {
-  useState,
-  type InputHTMLAttributes,
-  type ChangeEvent,
-  type KeyboardEvent,
-} from "react";
+import { useState, type InputHTMLAttributes, type ChangeEvent } from "react";
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "../../store/store";
 import { addProduct } from "../../store/productsSlice";
 import { v4 as uuidv4 } from "uuid";
 import type { Product, ProductFields } from "../../types";
+import { ProductForm } from "../ProductForm";
 
 type FormField = { label: string } & InputHTMLAttributes<HTMLInputElement>;
 
@@ -59,8 +55,7 @@ type Props = {
   onModalClose: () => void;
 };
 
-//TODO: common component with EditProduct. Need to unify.
-export const ProductForm = ({ onModalClose }: Props) => {
+export const AddProductForm = ({ onModalClose }: Props) => {
   const [productInfo, setProductInfo] = useState<ProductFields>(initialState);
 
   const dispatch = useDispatch<AppDispatch>();
@@ -72,7 +67,6 @@ export const ProductForm = ({ onModalClose }: Props) => {
 
     if (type === "number") {
       sanitizedValue = value.replace(/^0+(?=\d)/, "").replace(/[.,]/g, "");
-
       if (sanitizedValue === "") sanitizedValue = "0";
     }
 
@@ -87,10 +81,6 @@ export const ProductForm = ({ onModalClose }: Props) => {
     onModalClose();
   };
 
-  const isDisabled = Object.values(productInfo).some((value) =>
-    isNaN(+value) ? value === "" : +value === 0
-  );
-
   const onProductSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setProductInfo(initialState);
@@ -99,37 +89,20 @@ export const ProductForm = ({ onModalClose }: Props) => {
     onModalClose();
   };
 
+  const isDisabled = Object.values(productInfo).some((value) =>
+    isNaN(+value) ? value === "" : +value === 0
+  );
+
   return (
-    <form className="product-form" onSubmit={onProductSubmit}>
-      <h2>Add Product</h2>
-      <div className="form-fields">
-        {productFormFields.map(({ name, label, ...rest }) => {
-          return (
-            <label key={name}>
-              {label}:
-              <input
-                name={name}
-                value={productInfo[name as keyof ProductFields]}
-                onChange={onChange}
-                onKeyDown={onKeyDown}
-                {...rest}
-              />
-            </label>
-          );
-        })}
-      </div>
-      <div className="form-buttons">
-        <button className="btn btn-cancel" onClick={onCancel}>
-          Cancel
-        </button>
-        <button className="btn btn-confirm" type="submit" disabled={isDisabled}>
-          Confirm
-        </button>
-      </div>
-    </form>
+    <ProductForm
+      isBtnDisabled={isDisabled}
+      title="Add product"
+      confirmBtn="Add"
+      formFields={productFormFields}
+      productInfo={productInfo}
+      onInputChange={onChange}
+      onCancelBtnClick={onCancel}
+      onSubmit={onProductSubmit}
+    />
   );
 };
-
-function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-  if (e.key === "," || e.key === ".") e.preventDefault();
-}
